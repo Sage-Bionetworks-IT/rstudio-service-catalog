@@ -1,4 +1,4 @@
-FROM rocker/rstudio:4.5.1
+FROM rocker/tidyverse:4.6.2
 
 # no login required
 ENV DISABLE_AUTH=true
@@ -32,10 +32,10 @@ ADD install_packages_or_fail.R /
 ADD install_versioned_package_or_fail.R /
 # synapser depends on rjson 0.2.21, but a newer version is installed by default
 RUN Rscript --no-save install_versioned_package_or_fail.R rjson 0.2.21
-RUN Rscript --no-save install_packages_or_fail.R tidyverse devtools BiocManager reticulate
+RUN Rscript --no-save install_packages_or_fail.R devtools BiocManager reticulate
 
-# install BioConductor (v. 3.22 is for R version 4.5)
-RUN Rscript -e 'BiocManager::install(version = "3.22")'
+# install BioConductor (v. 3.24 is for R version 4.6)
+RUN Rscript -e 'BiocManager::install(version = "3.24")'
 
 RUN Rscript -e "reticulate::install_python(version = '3.10.11')"
 RUN Rscript -e "reticulate::virtualenv_create(envname='r-reticulate',version = '3.10.11')"
