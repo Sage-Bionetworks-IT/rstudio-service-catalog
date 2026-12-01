@@ -94,10 +94,11 @@ jobs:
           #
           # /home/rstudio/.pyenv is not used, instead reticulate creates its own venv
           #
-          # Need to skip /home/rstudio/.virtualenvs/r-reticulate/lib/python3.10/site-packages/protobuf-4.25.8.dist-info
-          # until SYNPY-1763 is fixed
+          # Need to skip /home/rstudio/.virtualenvs/r-reticulate/lib/python3.10/site-packages/protobuf-*.dist-info
+          # until SYNPY-1763 is fixed (synapseclient's dependencies hold protobuf at 4.x).
+          # A glob is used so that protobuf patch releases (e.g. 4.25.8 -> 4.25.9) don't break the skip.
           #
-          skip-dirs: '/usr/local/lib/R/site-library/webfakes/cert/,/home/rstudio/.pyenv,/home/rstudio/.virtualenvs/r-reticulate/lib/python3.10/site-packages/protobuf-4.25.8.dist-info'
+          skip-dirs: '/usr/local/lib/R/site-library/webfakes/cert/,/home/rstudio/.pyenv,/home/rstudio/.virtualenvs/r-reticulate/lib/python3.10/site-packages/protobuf-*.dist-info'
           # list files to skip, each with a justification
           # keys.html is a documentation file that appears to contain cred's
           # fake_service_account.json is a fake account that gets flagged as a credentials file
