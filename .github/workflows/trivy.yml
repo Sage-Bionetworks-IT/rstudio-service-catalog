@@ -83,10 +83,20 @@ jobs:
           fi
           echo "image_ref=${IMAGE_REF}" >> "$GITHUB_OUTPUT"
 
+      - name: Install Trivy
+        # Install a pinned Trivy version; trivy-action's built-in default (v0.70.0) is out of date.
+        # See https://github.com/aquasecurity/trivy-action#trivy-setup
+        uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567 # v0.3.1
+        with:
+          cache: true
+          version: v0.77.0
+
       - name: Run Trivy vulnerability scanner for any major issues
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         id: trivy
         with:
+          # Trivy is installed by the previous step
+          skip-setup-trivy: true
           image-ref: ${{ inputs.SOURCE_TYPE == 'tar' && steps.docker-load.outputs.image_ref || inputs.IMAGE_NAME }}
           ignore-unfixed: true  # skip vul'ns for which there is no fix
           # list directories to skip, each with a justification:
