@@ -44,8 +44,9 @@ RUN Rscript -e "reticulate::use_virtualenv('r-reticulate')"
 # Install synapser and, by extension, the synapse Python client
 RUN Rscript --no-save install_packages_or_fail.R synapser
 
-# Install Python package boto3, which will be used by the synapse Python client
-RUN R -e "reticulate::virtualenv_install(reticulate::virtualenv_list()[1], 'boto3')"
+# Install Python package boto3, which will be used by the synapse Python client,
+# and upgrade setuptools in the venv to address CVE-2025-47273
+RUN R -e "reticulate::virtualenv_install(reticulate::virtualenv_list()[1], c('boto3', 'setuptools>=78.1.1'))"
 
 # Let rstudio have sudo access without having to enter a password
 USER root
