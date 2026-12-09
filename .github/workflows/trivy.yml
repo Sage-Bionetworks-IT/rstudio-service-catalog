@@ -112,8 +112,12 @@ jobs:
           # list files to skip, each with a justification
           # keys.html is a documentation file that appears to contain cred's
           # fake_service_account.json is a fake account that gets flagged as a credentials file
+          # pip/_vendor/bom.cdx.json is pip's own SBOM for its vendored dependencies; it lists
+          #   setuptools 70.3.0 because pip vendors pkg_resources from it, which Trivy reports as
+          #   CVE-2025-47273.  That CVE is in setuptools' package_index, which pip does not vendor,
+          #   so the finding is a false positive.  (The venv's real setuptools is upgraded in the Dockerfile.)
           # Note, the following fails to be recognized correctly if split across multiple lines
-          skip-files: '/usr/local/lib/R/site-library/openssl/doc/keys.html,/usr/local/lib/R/site-library/gargle/extdata/fake_service_account.json'
+          skip-files: '/usr/local/lib/R/site-library/openssl/doc/keys.html,/usr/local/lib/R/site-library/gargle/extdata/fake_service_account.json,/home/rstudio/.virtualenvs/r-reticulate/lib/python3.10/site-packages/pip/_vendor/bom.cdx.json'
           severity: 'CRITICAL,HIGH'
           format: 'sarif'
           # only output findings for configured severities
